@@ -14,18 +14,34 @@ Then open http://localhost:8000. Check both `index.html` and `cv.html`, includin
 
 ## Files to edit
 
-- `index.html`: introduction, featured event recording, affiliations, selected experience, and recent research.
+- `index.html`: introduction, featured event recording, affiliations, selected experience, recent research, and governance resources.
 - `cv.html`: detailed web CV, complete citations, teaching, awards, and service.
 - `Abhishek_Moturu_CV.pdf`: downloadable CV; replace this file using the same name.
 - `assets/css/styles.css`: shared design, responsive rules, and print styles.
 - `assets/js/main.js`: navigation, optional publication search and status filters, and print behavior.
 - `sitemap.xml`: update `lastmod` when page content changes.
 
-The recent research list is static HTML, so it remains readable with JavaScript disabled. Search and filters are enabled only after their handlers attach. Each paper has `data-publication="published"`, `"preprint"`, or `"manuscript"`. The global framework paper has a `data-search` attribute containing the full author list because its visible citation abbreviates the authors. Update that attribute if the author list changes.
+The recent research list is static HTML, so it remains readable with JavaScript disabled. Search and filters are enabled only after their handlers attach. Each entry has `data-publication="published"`, `"report"`, `"preprint"`, or `"manuscript"`. The Reports & frameworks category identifies institutional resources separately from journal and workshop papers. The global framework paper has a `data-search` attribute containing the full author list because its visible citation abbreviates the authors. Update that attribute if the author list changes.
 
 When adding a paper, update both its homepage entry and full citation in `cv.html`. Use publisher records for final titles and publication details, and identify preprints, workshops, and unpublished manuscripts explicitly. The homepage uses the conference/online year for *Pain in 3D* (2026), while the full CV records the publisher's formal proceedings citation year (2027) with an explanation. LiLAW's first public preprint year is 2025, with a 2026 revision.
 
-The supplied PDF says “Last update on October 7, 2026” and is preserved as received. The website was updated on October 8, 2026 to reflect its new details, then on October 12, 2026 to feature the healthcare AI panel. Existing publisher-verified bibliographic corrections are retained in the web CV. “Preparing for submission” identifies intended submissions, not accepted or published papers. Older experience and manuscripts already on the website remain unless the supplied CV explicitly supersedes them.
+The current content follows the CV dated December 3, 2026. Keep the downloadable PDF filename as `Abhishek_Moturu_CV.pdf`; the December source file is `Abhishek_Moturu_CV_Dec_2026.pdf`. Both download buttons use `Abhishek_Moturu_CV.pdf?v=2026-12-03` so replacing the PDF refreshes the download without changing its stored filename. The update bundle contains the website files; replace the PDF separately using the command below.
+
+Existing publisher-verified bibliographic corrections are retained where the CV uses abbreviated metadata. Manuscripts are labelled “In submission” as in the new CV; prior proposed journals and conference targets have been removed. Older experience remains unless the updated CV explicitly supersedes it. No unverified DOI or publication URL has been added for the dermatology article or new manuscripts.
+
+## December 3, 2026 update
+
+- Added manuscripts on postgraduate medical AI education, macular hole surgical outcomes, and demographic representation in synthetic survey responses, with their full author lists.
+- Updated the dermatology paper's title, author list, and JMIR Dermatology publication status.
+- Replaced the governance manuscript entry with the released Healthcare AI Governance Framework under Reports & frameworks, linked to the current framework, overview, and slide resource page.
+- Added the OHA presentation/panel, AGE-WELL Ottawa, and International Conference on Residency Education, plus newly listed historical events and media coverage.
+- Updated CoordCare's description, T-CAIREM's international collaboration, research summaries, the MSc co-supervision detail, and Robertson Davies Library donor activity.
+- Updated CV download links, visible December labels, page dates, and sitemap. Preserved the October event feature and subsequent user edits.
+
+Sources for public governance resources:
+- https://tcairem.utoronto.ca/t-cairem-tahsn-ai-healthcare-community-practice
+- https://tcairem.utoronto.ca/news/operationalizing-ai-governance-ontario-hospitals-presentation-panel-nov-27
+- https://tcairem.utoronto.ca/news/t-cairem-releases-free-ai-governance-framework-help-hospitals-adopt-ai-safely-and-effectively
 
 ## October 12, 2026 update
 
@@ -52,10 +68,10 @@ The video is loaded lazily from YouTube's privacy-enhanced embed domain, with no
 The supplied repository uses the `master` branch. With GitHub Pages configured to deploy from `master` and `/ (root)`, committing and pushing the website files publishes the update. Retain the existing Pages settings if they are already working.
 
 ```sh
-git status --short &&
+cp "$HOME/Downloads/Abhishek_Moturu_CV_Dec_2026.pdf" Abhishek_Moturu_CV.pdf &&
 git diff --check &&
-git add -- index.html cv.html assets/css/styles.css sitemap.xml README.md &&
-git commit --only -m "Feature AI and the Future of Healthcare panel" -- index.html cv.html assets/css/styles.css sitemap.xml README.md &&
+git add -- index.html cv.html Abhishek_Moturu_CV.pdf sitemap.xml README.md &&
+git commit --only -m "Update website from December 2026 CV" -- index.html cv.html Abhishek_Moturu_CV.pdf sitemap.xml README.md &&
 git push origin master
 ```
 
