@@ -21,7 +21,7 @@ Then open http://localhost:8000. Check both `index.html` and `cv.html`, includin
 - `assets/js/main.js`: navigation, optional publication search and status filters, and print behavior.
 - `sitemap.xml`: update `lastmod` when page content changes.
 
-The recent research list is static HTML, so it remains readable with JavaScript disabled. Search and filters are enabled only after their handlers attach. Each entry has `data-publication="published"`, `"report"`, `"preprint"`, or `"manuscript"`. The Reports & frameworks category identifies institutional resources separately from journal and workshop papers. The global framework paper has a `data-search` attribute containing the full author list because its visible citation abbreviates the authors. Update that attribute if the author list changes.
+The recent research list is static HTML, so it remains readable with JavaScript disabled. Search and filters are enabled only after their handlers attach. Homepage entries use `data-publication="published"`, `"report"`, or `"preprint"`. The homepage does not display the manuscripts section or its filter. The Reports & frameworks category identifies institutional resources separately from journal and workshop papers. The global framework paper has a `data-search` attribute containing the full author list because its visible citation abbreviates the authors. Update that attribute if the author list changes.
 
 When adding a paper, update both its homepage entry and full citation in `cv.html`. Use publisher records for final titles and publication details, and identify preprints, workshops, and unpublished manuscripts explicitly. The homepage uses the conference/online year for *Pain in 3D* (2026), while the full CV records the publisher's formal proceedings citation year (2027) with an explanation. LiLAW's first public preprint year is 2025, with a 2026 revision.
 
@@ -31,7 +31,7 @@ Existing publisher-verified bibliographic corrections are retained where the CV 
 
 ## December 3, 2026 update
 
-- Added manuscripts on postgraduate medical AI education, macular hole surgical outcomes, and demographic representation in synthetic survey responses, with their full author lists.
+- Added manuscripts on postgraduate medical AI education, macular hole surgical outcomes, and demographic representation in synthetic survey responses to the detailed web CV, with their full author lists. Removed the homepage manuscripts section and its filter.
 - Updated the dermatology paper's title, author list, and JMIR Dermatology publication status.
 - Replaced the governance manuscript entry with the released Healthcare AI Governance Framework under Reports & frameworks, linked to the current framework, overview, and slide resource page.
 - Added the OHA presentation/panel, AGE-WELL Ottawa, and International Conference on Residency Education, plus newly listed historical events and media coverage.
