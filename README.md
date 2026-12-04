@@ -25,12 +25,13 @@ The recent research list is static HTML, so it remains readable with JavaScript 
 
 When adding a paper, update both its homepage entry and full citation in `cv.html`. Use publisher records for final titles and publication details, and identify preprints, workshops, and unpublished manuscripts explicitly. The homepage uses the conference/online year for *Pain in 3D* (2026), while the full CV records the publisher's formal proceedings citation year (2027) with an explanation. LiLAW's first public preprint year is 2025, with a 2026 revision.
 
-The current content follows the CV dated December 3, 2026, with the requested preprint addition on December 4. Keep the downloadable PDF filename as `Abhishek_Moturu_CV.pdf`; both download buttons use `Abhishek_Moturu_CV.pdf?v=2026-12-03`. The December 4 update bundle contains `index.html`, `sitemap.xml`, and this README; the detailed web CV already includes the requested citation.
+The current content follows the CV dated December 3, 2026, with the requested preprint addition on December 4. Keep the downloadable PDF filename as `Abhishek_Moturu_CV.pdf`; both download buttons use `Abhishek_Moturu_CV.pdf?v=2026-12-03`. The December 4 v2 update bundle contains `index.html`, `cv.html`, `sitemap.xml`, and this README. The download buttons read “Download CV” and “Download PDF”, without a date.
 
 Existing publisher-verified bibliographic corrections are retained where the CV uses abbreviated metadata. Manuscripts are labelled “In submission” as in the new CV; prior proposed journals and conference targets have been removed. Older experience remains unless the updated CV explicitly supersedes it. No unverified DOI or publication URL has been added for the dermatology article or new manuscripts.
 
 ## December 4, 2026 update
 
+- Removed the date from both CV download button labels.
 - Added “When LLMs Speak for Groups: Demographic Misrepresentation in Synthetic Survey Responses” at the top of the homepage Preprints list, with all eight authors, the year 2026, and the supplied “In submission” status.
 - Preserved the existing full citation in the detailed web CV and updated the homepage date and sitemap.
 
@@ -74,10 +75,10 @@ The supplied repository uses the `master` branch. With GitHub Pages configured t
 
 ```sh
 cd "$HOME/Desktop/moturuab.github.io" &&
-unzip -o "$HOME/Downloads/moturuab.github.io-update-2026-12-04.zip" -d . &&
+unzip -o "$HOME/Downloads/moturuab.github.io-update-2026-12-04-v2.zip" -d . &&
 git diff --check &&
-git add -- index.html sitemap.xml README.md &&
-git commit --only -m "Add When LLMs Speak for Groups to preprints" -- index.html sitemap.xml README.md &&
+git add -- index.html cv.html sitemap.xml README.md &&
+git commit --only -m "Remove dates from CV download buttons" -- index.html cv.html sitemap.xml README.md &&
 git push origin master
 ```
 
