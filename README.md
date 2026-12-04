@@ -32,6 +32,7 @@ Existing publisher-verified bibliographic corrections are retained where the CV 
 ## December 4, 2026 update
 
 - Removed the date from both CV download button labels.
+- Linked the new paper to its verified arXiv preprint, https://arxiv.org/abs/2612.04885v1, in the homepage and detailed web CV.
 - Added “When LLMs Speak for Groups: Demographic Misrepresentation in Synthetic Survey Responses” at the top of the homepage Preprints list, with all eight authors, the year 2026, and the supplied “In submission” status.
 - Preserved the existing full citation in the detailed web CV and updated the homepage date and sitemap.
 
@@ -78,7 +79,7 @@ cd "$HOME/Desktop/moturuab.github.io" &&
 unzip -o "$HOME/Downloads/moturuab.github.io-update-2026-12-04-v2.zip" -d . &&
 git diff --check &&
 git add -- index.html cv.html sitemap.xml README.md &&
-git commit --only -m "Remove dates from CV download buttons" -- index.html cv.html sitemap.xml README.md &&
+git commit --only -m "Link new preprint and remove CV button dates" -- index.html cv.html sitemap.xml README.md &&
 git push origin master
 ```
 
