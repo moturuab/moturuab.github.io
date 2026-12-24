@@ -25,9 +25,14 @@ The recent research list is static HTML, so it remains readable with JavaScript 
 
 When adding a paper, update both its homepage entry and full citation in `cv.html`. Use publisher records for final titles and publication details, and identify preprints, workshops, and unpublished manuscripts explicitly. The homepage uses the conference/online year for *Pain in 3D* (2026), while the full CV records the publisher's formal proceedings citation year (2027) with an explanation. LiLAW's first public preprint year is 2025, with a 2026 revision.
 
-The current content follows the CV dated December 3, 2026, with the requested preprint addition on December 4. Keep the downloadable PDF filename as `Abhishek_Moturu_CV.pdf`; both download buttons use `Abhishek_Moturu_CV.pdf?v=2026-12-03`. The December 4 v2 update bundle contains `index.html`, `cv.html`, `sitemap.xml`, and this README. The download buttons read “Download CV” and “Download PDF”, without a date.
+The current PDF is dated December 17, 2026. Keep the filename `Abhishek_Moturu_CV.pdf` and use `Abhishek_Moturu_CV.pdf?v=2026-12-17` on both pages. When replacing the PDF, update the version in both links to match the date on the new CV. The buttons read “Download CV” and “Download PDF”.
 
-Existing publisher-verified bibliographic corrections are retained where the CV uses abbreviated metadata. Manuscripts are labelled “In submission” as in the new CV; prior proposed journals and conference targets have been removed. Older experience remains unless the updated CV explicitly supersedes it. No unverified DOI or publication URL has been added for the dermatology article or new manuscripts.
+## December 24, 2026 update
+
+- Moved *Population Fidelity* into publications on both pages. The CV lists the International Conference on Learning Representations (ICLR) and links to the [arXiv copy](https://arxiv.org/abs/2609.36253).
+- Added the separate *popfidelity* toolkit manuscript to the web CV under submissions. The PDF provides no public link for the toolkit.
+- Updated the introduction, affiliations, and structured data. Listed UHN KITE and SickKids separately to show their different start dates.
+- Updated the PDF links, both page footers, and both sitemap dates.
 
 ## December 4, 2026 update
 
@@ -42,7 +47,7 @@ Existing publisher-verified bibliographic corrections are retained where the CV 
 - Updated the dermatology paper's title, author list, and JMIR Dermatology publication status.
 - Replaced the governance manuscript entry with the released Healthcare AI Governance Framework under Reports & frameworks, linked to the current framework, overview, and slide resource page.
 - Added the OHA presentation/panel, AGE-WELL Ottawa, and International Conference on Residency Education, plus newly listed historical events and media coverage.
-- Updated CoordCare's description, T-CAIREM's international collaboration, research summaries, the MSc co-supervision detail, and Robertson Davies Library donor activity.
+- Updated T-CAIREM's international collaboration, research summaries, the MSc co-supervision detail, and Robertson Davies Library donor activity.
 - Updated CV download links, visible December labels, page dates, and sitemap. Preserved the October event feature and subsequent user edits.
 
 Sources for public governance resources:
@@ -72,14 +77,23 @@ The video is loaded lazily from YouTube's privacy-enhanced embed domain, with no
 
 ## Publish
 
-The supplied repository uses the `master` branch. With GitHub Pages configured to deploy from `master` and `/ (root)`, committing and pushing the website files publishes the update. Retain the existing Pages settings if they are already working.
+The repository uses the `master` branch. If GitHub Pages deploys from the root of `master`, pushing to that branch publishes the changes.
+
+After copying the updated files into the repository, check the preview and review the changes.
 
 ```sh
 cd "$HOME/Desktop/moturuab.github.io" &&
-unzip -o "$HOME/Downloads/moturuab.github.io-update-2026-12-04-v2.zip" -d . &&
+git status --short &&
 git diff --check &&
-git add -- index.html cv.html sitemap.xml README.md &&
-git commit --only -m "Link new preprint and remove CV button dates" -- index.html cv.html sitemap.xml README.md &&
+git diff -- index.html cv.html sitemap.xml README.md
+```
+
+When ready to publish, include the updated PDF alongside the site files.
+
+```sh
+cd "$HOME/Desktop/moturuab.github.io" &&
+git add -- index.html cv.html sitemap.xml README.md Abhishek_Moturu_CV.pdf &&
+git commit --only -m "Sync website with December 17 CV" -- index.html cv.html sitemap.xml README.md Abhishek_Moturu_CV.pdf &&
 git push origin master
 ```
 
